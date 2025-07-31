@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Admin Panel</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i></div>
+        <form>
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Email</label>
+                <input type="email" name="username" id="username" class="form-control" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" id="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+        </form>
+    </div>
+
+    <script>
+        const username = document.querySelector("#username");
+        const pass = document.querySelector("#password");
+        const submit_btn = document.querySelector("#submit");
+
+        submit_btn.addEventListener("click", (ev)=>{
+            ev.preventDefault();
+            const user = {
+                "email":username.value,
+                "pass":pass.value
+            }
+            if(user.email && user.pass){
+                user_fun(user)
+            }else{
+
+                console.log("fill all detals");
+            }
+        })
+
+        user_fun = function(user_data){
+            fetch("http://localhost/digital_ke/admin/v1/login.php",{
+                "method":"POST",
+                "headers":{
+                    "content-Type": "application/JSON ; charset=utf-8"
+                },
+                "body":JSON.stringify(user_data)
+            }).then(res => {
+                return res.json();
+             }).then(data => {
+                if(data.status == "success"){
+                    console.log(data.data)
+                    // localStorage.setItem("admin1", stringify(data.data))
+                    window.location.href = "index.html"
+                }else{
+                    alert(data.message)
+                }
+        })
+        }
+
+    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

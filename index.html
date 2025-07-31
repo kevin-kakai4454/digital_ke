@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Kenya</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- AOS for scroll animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      animation: fadeInBody 1s ease-in-out;
+    }
+
+    @keyframes fadeInBody {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+ <!-- Header -->
+<header class="header animate__animated animate__fadeInDown">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">Digital <span>Kenya</span></div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="buttons">
+        <!-- <button class="btn-outline">Get Quote</button> -->
+        <button class="btn-primary">Start Project</button>
+      </div>
+      <button class="menu-toggle">☰</button>
+      <div class="mobile-nav" style="display: none;">
+        <div class="mobile-nav-content">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <div class="mobile-buttons">
+            <!-- <button class="btn-outline">Get Quote</button> -->
+            <button class="btn-primary">Start Project</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+ <!-- Hero Section -->
+<section class="hero" data-aos="fade-up">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text" data-aos="fade-left">
+        <p class="badge">🇰🇪 Kenya's #1 Digital Creation Agency</p>
+        <h1>Transform Your <span class="highlight">Digital Vision</span>Into Reality</h1>
+        <p>
+          From stunning websites to eye-catching posters, professional business cards to complete brand identities. We craft digital experiences that make your business stand out in Kenya's competitive market.
+        </p>
+        <div class="cta-buttons">
+          <button class="start">Start Your Project →</button>
+          <button class="view">View Our Work</button>
+        </div>
+        <div class="stats-grid">
+          <div>
+            <div class="stat-value">19+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div>
+            <div class="stat-value">159+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="stat-value">4+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image" data-aos="zoom-in">
+        <div class="image-card">
+          <div class="bar bar1"></div>
+          <div class="bar bar2"></div>
+          <div class="bar bar3"></div>
+          <div class="project-card">
+            <h4>Latest Project</h4>
+            <p>School website for showcasing all services offered</p>
+            <div class="progress-bar">
+              <div class="progress"></div>
+            </div>
+          </div>
+          <div class="floating-element top-right"></div>
+          <div class="floating-element bottom-left"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <!-- Services Section -->
+<section class="services-section" data-aos="fade-up">
+  <div class="container">
+    <div class="services-header">
+      <h2>Our Digital Creation <span>Services</span></h2>
+      <p class="services-desc">
+        We offer comprehensive digital creation services to help your business thrive in Kenya's digital
+        landscape. From concept to completion, we deliver excellence.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Custom websites and web applications built with modern technologies. Responsive, fast, and SEO-optimized.</p>
+        <ul>
+          <li><span class="dot"></span>Responsive Design</li>
+          <li><span class="dot"></span>E-commerce Solutions</li>
+          <li><span class="dot"></span>SEO Optimization</li>
+        </ul>
+        <!-- <div class="card-footer">
+          <span class="price">KSh 50,000+</span>
+          <button class="learn-more">Learn More <span class="arrow">→</span></button>
+        </div> -->
+      </div>
+
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="icon">🎨</div>
+        <h3>Graphic Design</h3>
+        <p>Complete brand identity and graphic design solutions that make your business memorable and professional.</p>
+        <ul>
+          <li><span class="dot"></span>Logo Design</li>
+          <li><span class="dot"></span>Brand Identity</li>
+          <li><span class="dot"></span>Marketing Graphics</li>
+        </ul>
+        <!-- <div class="card-footer">
+          <span class="price">KSh 20,000+</span>
+          <button class="learn-more">Learn More <span class="arrow">→</span></button>
+        </div> -->
+      </div>
+
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="icon">📰</div>
+        <h3>Poster Design</h3>
+        <p>Eye-catching posters for events, marketing campaigns, and promotional materials that grab attention.</p>
+        <ul>
+          <li><span class="dot"></span>Event Posters</li>
+          <li><span class="dot"></span>Marketing Materials</li>
+          <li><span class="dot"></span>Online Campaigns</li>
+        </ul>
+        <!-- <div class="card-footer">
+          <span class="price">KSh 5,000+</span>
+          <button class="learn-more">Learn More <span class="arrow">→</span></button>
+        </div> -->
+      </div>
+
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="icon">💼</div>
+        <h3>Business Cards</h3>
+        <p>Professional business cards that leave a lasting impression and represent your brand perfectly.</p>
+        <ul>
+          <li><span class="dot"></span>Premium Design</li>
+          <li><span class="dot"></span>Multiple Concepts</li>
+          <li><span class="dot"></span>Print Ready</li>
+        </ul>
+        <!-- <div class="card-footer">
+          <span class="price">KSh 3,000+</span>
+          <button class="learn-more">Learn More <span class="arrow">→</span></button>
+        </div>
+      </div> -->
+    </div>
+
+    <div class="quote-button">
+      <button class="custom-quote">Get Custom Quote <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+  <!-- Portfolio Section -->
+<section class="portfolio-section" data-aos="fade-up">
+  <div class="container">
+    <div class="portfolio-header">
+      <h2>Our Creative <span>Portfolio</span></h2>
+      <p>
+        Take a look at some of our recent projects that showcase our creativity,
+        technical expertise, and commitment to delivering exceptional results for our clients.
+      </p>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="image-container">
+          <img src="images/port1.png" alt="SafariTech" />
+          <div class="overlay">
+            <button class="btn">View</button>
+            <button class="btn">Visit</button>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <span class="category">Web Development</span>
+          <h3>SafariTech E-commerce</h3>
+          <p>Complete e-commerce platform for a leading Kenyan tech firm.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Stripe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="image-container">
+          <img src="images/port2.png" alt="Events Brand" />
+          <div class="overlay">
+            <button class="btn">View</button>
+            <button class="btn">Visit</button>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <span class="category">Graphic Design</span>
+          <h3>Nairobi Events Brand</h3>
+          <p>Complete brand identity for Nairobi-based event organizers.</p>
+          <div class="tags">
+            <span class="tag">Illustrator</span>
+            <span class="tag">Branding</span>
+            <span class="tag">Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="image-container">
+          <img src="images/port3.png" alt="Music Poster" />
+          <div class="overlay">
+            <button class="btn">View</button>
+            <button class="btn">Visit</button>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <span class="category">Poster Design</span>
+          <h3>Music Festival Poster</h3>
+          <p>Vibrant poster series for annual Kenyan music festival.</p>
+          <div class="tags">
+            <span class="tag">Photoshop</span>
+            <span class="tag">Typography</span>
+            <span class="tag">Print</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all">
+      <button class="btn-view-all">View All Projects</button>
+    </div>
+  </div>
+</section>
+  <!-- ABOUT SECTION -->
+<section class="about-section" data-aos="fade-up">
+  <div class="container">
+    <h2>About <span>Digital Kenya</span></h2>
+    <p class="about-intro">We are Kenya's premier digital creation agency, dedicated to transforming businesses through innovative design and cutting-edge technology. Our passion drives us to deliver exceptional results that exceed expectations.</p>
+
+    <div class="about-stats">
+      <div class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="icon">😊</div>
+        <h3>150+</h3>
+        <p>Happy Clients</p>
+      </div>
+      <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="icon">📁</div>
+        <h3>19+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+        <div class="icon">⏳</div>
+        <h3>4+ Years</h3>
+        <p>Experience</p>
+      </div>
+      <div class="stat-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="icon">⭐</div>
+        <h3>4.9/5</h3>
+        <p>Client Rating</p>
+      </div>
+    </div>
+
+    <div class="about-story" data-aos="fade-up">
+      <h3>Our Story</h3>
+      <p>Founded in 2019, Digital Kenya emerged from a vision to bridge the digital gap for Kenyan businesses. We recognized that many local companies needed professional digital presence but lacked access to quality, affordable design services.</p>
+      <p>Starting as a small team of passionate designers and developers, we've grown to become Kenya's most trusted digital creation agency. Our commitment to excellence, local understanding, and international standards has made us the go-to choice for businesses across the country.</p>
+      <p>Today, we're proud to have helped over 200 businesses establish their digital presence, from startups to established enterprises. Our work spans across industries, bringing creativity and technical expertise to every project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="team-section" data-aos="fade-up">
+  <div class="container">
+    <h2>Meet Our <span>Team</span></h2>
+    <div class="team-grid">
+      <div class="team-member" data-aos="zoom-in" data-aos-delay="100">
+        <img src="images/founder.jpg" alt="" height="100" width="100" class="team-photo">
+        <h4>Jackson Katasi</h4>
+        <p>Founder</p>
+        <small>4+ years in digital design and branding</small>
+      </div>
+      <div class="team-member" data-aos="zoom-in" data-aos-delay="200">
+        <img src="" alt="" height="100" width="100" class="team-photo">
+        <h4>Kevin Wakukha</h4>
+        <p>Lead Developer</p>
+        <small>Expert in modern web technologies</small>
+      </div>
+      <div class="team-member" data-aos="zoom-in" data-aos-delay="300">
+        <img src="" alt="" height="100" width="100" class="team-photo">
+        <h4>Simon Katasi</h4>
+        <p>Design Specialist</p>
+        <small>Specializes in print and digital design</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" data-aos="fade-up">
+  <div class="container">
+    <h2>Let's Create Something <span>Amazing</span> Together</h2>
+    <p class="subtext">Ready to transform your digital presence? Get in touch with us today and let's bring your vision to life.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h4>Call Us</h4>
+        <p>+254113675456</p>
+        <small>Monday to Friday, 8AM - 6PM</small>
+
+        <h4>Email Us</h4>
+        <p>digitalkenya@gmail.com</p>
+        <small>We respond within 2 hours</small>
+
+        <h4>Visit Us</h4>
+        <p>Bungoma, Bungoma</p>
+        <small>Schedule an appointment</small>
+
+        <h4>Working Hours</h4>
+        <p>Mon - Fri: 8AM - 6PM<br/>Sat: 9AM - 2PM</p>
+      </div>
+
+  <form action="submit_contact.php" method="post" class="contact-form" data-aos="fade-up">
+    <label for="name">Full Name *</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+    <label for="email">Email Address *</label>
+    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX">
+
+    <label for="service">Service Needed *</label>
+    <select id="service" name="service" required>
+        <option value="">Select a service</option>
+        <option value="Web Development">Web Development</option>
+        <option value="Graphic Design">Graphic Design</option>
+        <option value="Poster Design">Poster Design</option>
+        <option value="Business Cards">Business Cards</option>
+    </select>
+
+    <label for="message">Project Details *</label>
+    <textarea id="message" name="message" placeholder="Tell us about your project, timeline, budget..." required></textarea>
+
+    <button type="submit" class="btn btn-primary">Send Message</button>
+</form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" data-aos="fade-up">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Digitalt Kenya</h3>
+        <p>Kenya's premier digital creation agency specializing in web development, graphic design, posters, and business cards. We transform your vision into reality.</p>
+        <p><strong>Phone:</strong> +254 113 675 456</p>
+        <p><strong>Email:</strong> digitalkenya@gmail.com</p>
+        <p><strong>Address:</strong> Bungoma, Bungoma, Kenya</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Our Services</h4>
+        <ul>
+          <li>Web Development</li>
+          <li>Graphic Design</li>
+          <li>Poster Design</li>
+          <li>Business Cards</li>
+          <li>Brand Identity</li>
+          <li>Digital Marketing</li>
+        </ul>
+      </div>
+
+      <div class="footer-quick">
+        <h4>Quick Links</h4>
+        <ul>
+          <li>About Us</li>
+          <li>Our Services</li>
+          <li>Portfolio</li>
+          <li>Contact</li>
+          <li>Get Quote</li>
+          <li>Blog</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Digital Kenya. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Cookie Policy</a></p>
+      <p>Proudly serving businesses across Kenya 🇰🇪</p>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
