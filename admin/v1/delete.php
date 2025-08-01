@@ -1,29 +1,33 @@
 <?php
-session_start();
-if (!isset($_SESSION['logged_in'])) {
-    header('Location: login.php');
-    exit;
+include("db.php");
+include("query.php");
+
+
+// include headers
+header("Access-Control-Allow-Origin: *");
+header("Content-Type:application/json;Charset:UTF-8");
+header("Access-Control-Allow-Methods:POST");
+header("Access-Control-Allow-Headers:Access-Control-Allow-Headers,Content-Type,Access-Control-Allow-Methods,Authorization,X-Requested-With");
+
+
+$db = new Db();
+
+$connect = $db->connect();
+
+$user = new Query($connect);
+$data = json_decode(file_get_contents("php://input"));
+echo json_encode($data);
+// $user->email = $data->email;
+// $user->pass = $data->pass;
+
+$user_dat->id = $data->id;
+
+    if($user_data->delete()){
+        echo json_encode([
+            "status" => "success",
+            "data" => "Deleted successfully ",
+        ]);
+    }else{
+    http_response_code(404);
+    echo json_encode(["status" => "error", "message" => "User not found"]);
 }
-$conn = new mysqli('localhost', 'root', '', 'digital_ke');
-if ($conn->connect_error) {
-    header('Location: inbox.php?status=error&message=' . urlencode('Database connection failed'));
-    exit;
-}
-$id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
-if (!$id) {
-    header('Location: inbox.php?status=error&message=' . urlencode('Invalid contact ID'));
-    exit;
-}
-$stmt = $conn->prepare('DELETE FROM contacts WHERE id = ?');
-$stmt->bind_param('i', $id);
-if ($stmt->execute()) {
-    $stmt->close();
-    $conn->close();
-    header('Location: inbox.php?status=deleted');
-    exit;
-}
-$stmt->close();
-$conn->close();
-header('Location: inbox.php?status=error&message=' . urlencode('Failed to delete contact'));
-exit;
-?>
