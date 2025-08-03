@@ -46,6 +46,28 @@ class Query{
         $stmt->execute();
         return $stmt->get_result();     
     }
+
+    
+    public function contact(){
+        $contact_query = "SELECT * FROM $this->contact_tbl WHERE id = ?";   
+        $stmt = mysqli_stmt_init($this->conn);
+        mysqli_stmt_prepare($stmt,$contact_query);
+        $stmt->bind_param("i", $this->id);
+
+        $stmt->execute();
+        return $stmt->get_result();     
+    }
+
+    
+    public function mail_check(){
+        $contact_query = "SELECT * FROM $this->contact_tbl WHERE email = ?";   
+        $stmt = mysqli_stmt_init($this->conn);
+        mysqli_stmt_prepare($stmt,$contact_query);
+        $stmt->bind_param("s", $this->email);
+
+        $stmt->execute();
+        return $stmt->get_result();     
+    }
     
     public function delete(){
     $del_query = "DELETE FROM $this->contact_tbl WHERE id = ?";

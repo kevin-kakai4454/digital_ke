@@ -18,9 +18,9 @@
                 <div class="sidebar-sticky">
                     <div class="logo">Digital <span>Kenya</span></div>
                     <ul class="nav flex-column">
-                        <li class="nav-item"><a class="nav-link" href="index.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="contacts.php"><i class="fas fa-users"></i> Contacts</a></li>
-                        <li class="nav-item"><a class="nav-link" href="send-email.php"><i class="fas fa-envelope"></i> Send Email</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contact.html"><i class="fas fa-users"></i> Contacts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="send_mail.html"><i class="fas fa-envelope"></i> Send Email</a></li>
                         <li class="nav-item"><a class="nav-link" href="#" onclick="document.getElementById('submit-form').submit();"><i class="fas fa-file-export"></i> Export Selected</a></li>
                         <li class="nav-item"><a class="nav-link" href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
                     </ul>
@@ -101,7 +101,7 @@
                             </table>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-primary mt-3" onclick="sendEmailToSelected()"><i class="fas fa-envelope"></i> Send Email to Selected</button>
+                    <button type="button"  class="btn btn-primary mt-3" onclick="sendEmailToSelected()"><i class="fas fa-envelope"></i> Send Email to Selected</button>
                 </form>
             </main>
         </div>
@@ -111,127 +111,6 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="notifications.js"></script>
-    <script>
-        function sendEmailToSelected() {
-            const selected = [];
-            document.querySelectorAll('input[name="selected[]"]:checked').forEach(checkbox => {
-                selected.push(encodeURIComponent(checkbox.dataset.email));
-            });
-            if (selected.length > 0) {
-                window.location.href = 'send-email.php?to=' + selected.join(',');
-            } else {
-                alert('Please select at least one contact');
-            }
-        }
-        document.getElementById('select_all').addEventListener('click', function() {
-            document.querySelectorAll('input[name="selected[]"]').forEach(checkbox => {
-                checkbox.checked = this.checked;
-            });
-        });
-        document.getElementById('submit-form').addEventListener('submit', function() {
-            const selected = [];
-            document.querySelectorAll('input[name="selected[]"]:checked').forEach(checkbox => {
-                selected.push(checkbox.value);
-            });
-            document.getElementById('selected_ids').value = selected.join(',');
-        });
-        document.querySelector('.menu-toggle').addEventListener('click', () => {
-            document.querySelector('.sidebar').classList.toggle('active');
-            document.querySelector('main').classList.toggle('active');
-        });
-        const contacts = document.querySelector(".recents");
-        const available_contacts = document.querySelector(".all_contacts")
-
-
-        recent_contacts = function(em){
-            const el = `
-                <tr>
-                    <td>${em.name}</td>
-                    <td>${em.email}</td>
-                    <td>${em.service}</td>
-                    <td>${em.created_at}</td>
-                </tr>
-            `
-            return el;
-        }
-
-        const get_recent_contacts = function(){
-            fetch("http://localhost/digital_ke/admin/v1/allcontact.php",{
-                "method":"POST",
-                "headers":{
-                    "content-Type": "application/JSON ; charset=utf-8"
-                },
-                // "body":JSON.stringify(user)
-            }).then(res => {
-                return res.json();
-             }).then(data => {
-                console.log(data)
-                if(data.status == "success"){
-                    data.data.forEach(element => {
-                        console.log(element)
-                        contacts.innerHTML += recent_contacts(element)
-                    });
-                }else{
-                    contacts.innerHTML = `<tr><td colspan="4">No recent contacts.</td></tr>`
-                }
-            })
-        }
-
-        get_recent_contacts();
-
-
-        
-        all_contacts = function(elem){
-            const el = `
-                <tr>
-                    <td><input type="checkbox" name="selected[]" value="${elem.id}" data-email="${elem.id}"></td>
-                    <td>${elem.id}</td>
-                    <td>${elem.name}</td>
-                    <td>${elem.email}</td>
-                    <td>${elem.phone}</td>
-                    <td>${elem.service}</td>
-                    <td>${elem.message}</td>
-                    <td>${elem.created_at}</td>
-                    <td>
-                        <a href="${elem.id}" class="btn btn-sm btn-info"><i class="fas fa-eye"></i>view</a>
-                        <a href="${elem.id}" class="btn btn-sm btn-warning"><i class="fas fa-edit">edit</i></a>
-                        <a href="${elem.id}" class="btn btn-sm btn-danger"><i class="fas fa-trash">del</i></a>
-                        <a href="${elem.emal}" class="btn btn-sm btn-primary"><i class="fas fa-reply">send mail</i></a>
-                    </td>
-                </tr>
-                                    
-            `
-            return el;
-        }
-
-        const get_allcontacts = function(){
-            fetch("http://localhost/digital_ke/admin/v1/allcontact.php",{
-                "method":"POST",
-                "headers":{
-                    "content-Type": "application/JSON ; charset=utf-8"
-                },
-                // "body":JSON.stringify(user)
-            }).then(res => {
-                return res.json();
-             }).then(data => {
-                console.log(data)
-                if(data.status == "success"){
-
-                    data.data.forEach(element => {
-                        // console.log(element)
-                        available_contacts.innerHTML += all_contacts(element)
-                    });
-                }else{
-                    contacts.innerHTML = `<tr><td colspan="9">No contacts found.</td></tr>`
-                }
-            })
-        }
-
-get_allcontacts();
-
-
-
-
-    </script>
+    <script src="js/contact.js"></script>
 </body>
 </html>

@@ -16,13 +16,13 @@ $connect = $db->connect();
 
 $user = new Query($connect);
 $data = json_decode(file_get_contents("php://input"));
-echo json_encode($data);
+// echo json_encode($data->id);
 // $user->email = $data->email;
 // $user->pass = $data->pass;
 
-$user_dat->id = $data->id;
+$user->id = $data->id;
 
-    if($user_data->delete()){
+    if($user->delete()){
         echo json_encode([
             "status" => "success",
             "data" => "Deleted successfully ",

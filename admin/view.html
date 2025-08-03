@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Contact - Admin Panel</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md sidebar">
+                <div class="sidebar-sticky">
+                    <div class="logo">Digital <span>Kenya</span></div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="index.php"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contacts.php"><i class="fas fa-users"></i> Contacts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="inbox.php"><i class="fas fa-inbox"></i> Inbox</a></li>
+                        <li class="nav-item"><a class="nav-link" href="send-email.php"><i class="fas fa-envelope"></i> Send Email</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" onclick="document.getElementById('submit-form').submit();"><i class="fas fa-file-export"></i> Export Selected</a></li>
+                        <li class="nav-item"><a class="nav-link" href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <main role="main" class="col-md-10 ml-sm-auto px-4">
+                <div class="profile-card">
+                    <img src="images/admin-profile.jpg" alt="Admin Profile">
+                    <div>
+                        <h4>Welcome, Jackson</h4>
+                        <p>CEO, Digital Kenya</p>
+                    </div>
+                </div>
+                <h1><i class="fas fa-eye"></i> Contact Details</h1>
+                <div class="card">
+                    <div class="card-header">Contact Information</div>
+                    <div class="card-body">
+                            <!--<p><strong>Name:</strong> <?php echo htmlspecialchars($contact['name']); ?></p>
+                            <p><strong>Email:</strong> <?php echo htmlspecialchars($contact['email']); ?></p>
+                            <p><strong>Phone:</strong> <?php echo htmlspecialchars($contact['phone'] ?? 'N/A'); ?></p>
+                            <p><strong>Service:</strong> <?php echo htmlspecialchars($contact['service'] ?? 'N/A'); ?></p>
+                            <p><strong>Message:</strong> <?php echo nl2br(htmlspecialchars($contact['message'])); ?></p>
+                            <p><strong>Created At:</strong> <?php echo $contact['created_at']; ?></p>
+                            <a href="contacts.php" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back to Contacts</a>
+                            <a href="send-email.php?to=<?php echo urlencode($contact['email']); ?>" class="btn btn-primary"><i class="fas fa-reply"></i> Reply</a>
+                            <p>Contact not found.</p>
+                            <a href="contacts.php" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back to Contacts</a>
+                        <?php endif; ?>-->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/view.js" ></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
